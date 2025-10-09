@@ -1,0 +1,47 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #fce7f3, #dbeafe);
+  color: #333;
+  text-align: center;
+  margin:0; padding:0;
+}
+
+h1,h2,h3 { color:#1e3a8a; }
+
+section { background:#fff; margin:2rem auto; padding:2rem; border-radius:1.5rem; max-width:900px; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+
+.quiz-section .answer-container {
+  display: flex; flex-wrap: wrap; justify-content: center; gap:0.5rem; margin-top:0.5rem;
+}
+
+.quiz-section .answer-btn {
+  margin:0.3rem; padding:0.6rem 1rem; border:none; border-radius:0.5rem; background:#dbeafe; cursor:pointer; transition:0.25s;
+}
+.quiz-section .answer-btn:hover { background:#93c5fd; transform:scale(1.05);}
+.quiz-section .answer-btn.correct { background:#8be78b; }
+.quiz-section .answer-btn.wrong { background:#fca5a5; }
+
+.crossword-row { display:flex; justify-content:center; }
+.crossword-cell { width:40px; height:40px; border:1px solid #888; position:relative; display:flex; align-items:center; justify-content:center; background:transparent; }
+.crossword-cell.blocked { background:#333; }
+.crossword-cell input { width:100%; height:100%; border:none; text-align:center; font-weight:bold; font-size:1rem; text-transform:uppercase; background:transparent; color:#2563eb; outline:none; }
+.crossword-cell.correct input { background:#e6fff0; color:#16a34a; }
+
+.crossword-number { position:absolute; top:1px; left:4px; font-size:0.6rem; color:#555; pointer-events:none; }
+
+.clues-box { display:flex; justify-content:space-around; margin-top:1rem; text-align:left; gap:1rem; }
+.clues-box ol { padding-left:0.8rem; margin:0; }
+.clues-box li { margin-bottom:0.4rem; }
+
+.hint { font-size:0.9rem; color:#555; margin-top:0.5rem; }
+
+#reveal-box { font-size:2rem; letter-spacing:0.5rem; margin:1rem 0; }
+.reveal-digit { font-weight:bold; color:#2563eb; }
+
+#brand-list { list-style:none; padding:0; display:flex; flex-wrap:wrap; justify-content:center; margin-top:1rem; }
+.brand-chip { background:#8be78b; padding:0.3rem 0.6rem; margin:0.2rem; border-radius:0.4rem; font-weight:bold; }
+
+#final-code { margin-top:1rem; padding:0.5rem; font-size:1rem; width:150px; border:2px solid #cbd5e1; border-radius:0.5rem; }
+#unlock-btn { margin-left:0.5rem; padding:0.5rem 1rem; border:none; border-radius:0.5rem; background:#60a5fa; color:#fff; cursor:pointer; }
+#unlock-btn:disabled { background:#93c5fd; cursor:not-allowed; }
+.final-message { margin-top:1rem; background:#dcfce7; padding:1rem; border-radius:1rem; font-size:1.2rem; color:#166534; }
