@@ -139,16 +139,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const downEl = document.getElementById('down-clues');
     acrossEl.innerHTML = '';
     downEl.innerHTML = '';
-    words.filter(w=>w.dir==='across').forEach(w=>{
-      const li = document.createElement('li');
-      li.textContent = `${w.clueNum}. ${w.clue}`;
-      acrossEl.appendChild(li);
-    });
-    words.filter(w=>w.dir==='down').forEach(w=>{
-      const li = document.createElement('li');
-      li.textContent = `${w.clueNum}. ${w.clue}`;
-      downEl.appendChild(li);
-    });
+   words.filter(w=>w.dir==='across').forEach(w=>{
+  const li = document.createElement('li');
+  li.textContent = w.clue; // ✅ remove duplicate numbering
+  acrossEl.appendChild(li);
+});
+words.filter(w=>w.dir==='down').forEach(w=>{
+  const li = document.createElement('li');
+  li.textContent = w.clue; // ✅ remove duplicate numbering
+  downEl.appendChild(li);
+});
+
 
     // validate and reveal logic: only reveal grid's code digits when **ALL** crossword words are correct
     function checkAllWords(){
