@@ -201,12 +201,16 @@ words.filter(w=>w.dir==='down').forEach(w=>{
     const brandList = document.getElementById('brand-list');
     const brands = [
       ['miu miu','miumiu','miu-miu','miu mui'],
-      ['moschino'],
+      ['moschino', 'mochino'],
       ['missoni'],
       ['maison margiela','margiela','margiella'],
       ['michael kors','michaelkors'],
-      ['moncler'],
+      ['moncler', 'monclerc'],
       ['mango']
+      ['maxmara','Max Mara']
+      ['maje']
+      ['mango']
+      ['Massimo Dutti']
     ];
     const accepted = new Set();
 
