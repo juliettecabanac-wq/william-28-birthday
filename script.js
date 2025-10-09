@@ -73,11 +73,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // WORDS placed so they CROSS correctly (validated)
     // clueNum values chosen in scanning order (top-left → right, down)
     const words = [
-      { word: 'SHIRT', row:0, col:1, dir:'across', clueNum:1, clue:'a top without tea', codeIndex:null },
-      { word: 'HAT', row:0, col:2, dir:'down', clueNum:2, clue:'for the hipsters in 2014', codeIndex:3 }, // reveals digit index 3
+      { word: 'SHIRT', row:0, col:1, dir:'across', clueNum:1, clue:'A top without tea', codeIndex:null },
+      { word: 'HAT', row:0, col:2, dir:'down', clueNum:2, clue:'For the hipsters in 2014', codeIndex:3 }, // reveals digit index 3
       { word: 'SCARF', row:1, col:0, dir:'across', clueNum:3, clue:'I looooved you purple one.. I swear..', codeIndex:4 }, // reveals digit index 4
-      { word: 'SKIRT', row:1, col:0, dir:'down', clueNum:4, clue:'USed by rappers and first ladies alike', codeIndex:5 }, // reveals digit index 5 (same clue number as SCARF)
-      { word: 'TIE', row:2, col:2, dir:'across', clueNum:5, clue:'capitalist annihilation in one garment', codeIndex:null }
+      { word: 'SKIRT', row:1, col:0, dir:'down', clueNum:4, clue:'Used by rappers and first ladies alike', codeIndex:5 }, // reveals digit index 5 (same clue number as SCARF)
+      { word: 'TIE', row:2, col:2, dir:'across', clueNum:5, clue:'Capitalist annihilation in one garment', codeIndex:null }
     ];
 
     // place letters into the grid array
