@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Birthday Puzzle — Guess Your Gift 🎁</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Birthday Puzzle — Guess Your Gift 🎁</h1>
+  <p>Solve the puzzles to uncover your surprise!</p>
+
+  <!-- ===== Puzzle 1: Quiz ===== -->
+  <section id="quiz-section" class="quiz-section">
+    <h2>Puzzle 1 — Fashion Designers</h2>
+    <div class="question" data-answer="Christian Dior" data-code-index="0">
+      <p>1️⃣ Who launched the New Look in 1947?</p>
+      <div class="answer-container"></div>
+    </div>
+    <div class="question" data-answer="Coco Chanel" data-code-index="1">
+      <p>2️⃣ Which designer is famous for elegant suits and Chanel No.5?</p>
+      <div class="answer-container"></div>
+    </div>
+    <div class="question" data-answer="Christian Louboutin" data-code-index="2">
+      <p>3️⃣ Which designer is known for red-soled shoes?</p>
+      <div class="answer-container"></div>
+    </div>
+  </section>
+
+  <!-- ===== Puzzle 2: Crossword ===== -->
+  <section id="crossword-section">
+    <h2>Puzzle 2 — Clothing Crossword</h2>
+    <div id="crossword-grid" aria-label="crossword grid"></div>
+
+    <div class="clues-box">
+      <div>
+        <h3>Across</h3>
+        <ol id="across-clues"></ol>
+      </div>
+      <div>
+        <h3>Down</h3>
+        <ol id="down-clues"></ol>
+      </div>
+    </div>
+    <p class="hint">Fill every word — the crossword's code digits only reveal once the whole crossword is finished.</p>
+  </section>
+
+  <!-- ===== Puzzle 3: Brand Input ===== -->
+  <section id="brand-section">
+    <h2>Puzzle 3 — Fashion Brands</h2>
+    <p>Type fashion brands starting with M (press Enter to submit):</p>
+    <input id="brand-input" type="text" placeholder="Enter brand here" autocomplete="off">
+    <ul id="brand-list"></ul>
+  </section>
+
+  <!-- ===== Code Reveal ===== -->
+  <section id="final-section">
+    <h2>Secret Code</h2>
+    <div id="reveal-box" aria-live="polite"></div>
+    <input id="final-code" type="text" placeholder="Enter code" disabled autocomplete="off">
+    <button id="unlock-btn" disabled>Unlock Gift</button>
+    <div id="final-message"></div>
+  </section>
+
+<script src="script.js"></script>
+</body>
+</html>
