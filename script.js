@@ -224,14 +224,19 @@ words.filter(w=>w.dir==='down').forEach(w=>{
         if(matched) break;
       }
 
-      if(matched && !accepted.has(matched)){
-        accepted.add(matched);
-        const li = document.createElement('li');
-        li.className = 'brand-chip';
-        li.textContent = matched;
-        brandList.appendChild(li);
-        revealDigit(6); // last digit
-      }
+     if (matched && !accepted.has(matched)) {
+  accepted.add(matched);
+  const li = document.createElement('li');
+  li.className = 'brand-chip';
+  li.textContent = matched;
+  brandList.appendChild(li);
+
+  // ✅ Only reveal when at least 3 correct brands are found
+  if (accepted.size >= 3) {
+    revealDigit(6);
+  }
+}
+
       brandInput.value = '';
     });
   })();
