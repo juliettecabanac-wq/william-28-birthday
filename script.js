@@ -73,11 +73,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // WORDS placed so they CROSS correctly (validated)
     // clueNum values chosen in scanning order (top-left → right, down)
     const words = [
-      { word: 'SHIRT', row:0, col:1, dir:'across', clueNum:1, clue:'Upper-body garment', codeIndex:null },
-      { word: 'HAT', row:0, col:2, dir:'down', clueNum:2, clue:'Worn on your head', codeIndex:3 }, // reveals digit index 3
-      { word: 'SCARF', row:1, col:0, dir:'across', clueNum:3, clue:'Keeps your neck warm', codeIndex:4 }, // reveals digit index 4
-      { word: 'SKIRT', row:1, col:0, dir:'down', clueNum:3, clue:'Lower-body garment', codeIndex:5 }, // reveals digit index 5 (same clue number as SCARF)
-      { word: 'TIE', row:2, col:2, dir:'across', clueNum:4, clue:'Worn around the neck for formal wear', codeIndex:null }
+      { word: 'SHIRT', row:0, col:1, dir:'across', clueNum:1, clue:'a top without tea', codeIndex:null },
+      { word: 'HAT', row:0, col:2, dir:'down', clueNum:2, clue:'for the hipsters in 2014', codeIndex:3 }, // reveals digit index 3
+      { word: 'SCARF', row:1, col:0, dir:'across', clueNum:3, clue:'I looooved you purple one.. I swear..', codeIndex:4 }, // reveals digit index 4
+      { word: 'SKIRT', row:1, col:0, dir:'down', clueNum:3, clue:'USed by rappers and first ladies alike', codeIndex:5 }, // reveals digit index 5 (same clue number as SCARF)
+      { word: 'TIE', row:2, col:2, dir:'across', clueNum:4, clue:'capitalist annihilation in one garment', codeIndex:null }
     ];
 
     // place letters into the grid array
@@ -238,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ===== FINAL CODE BUTTON =====
   unlockBtn.addEventListener('click', ()=>{
     if(finalCodeInput.value === FINAL_CODE.join('')){
-      finalMessageEl.innerHTML = `🎉 Bravo! Your gift: <a href="https://www.couturedoree.com/cours-collectifs/abonnement-stage/couture/p/initiationjuillet" target="_blank" rel="noopener">Sewing Workshop</a>`;
+      finalMessageEl.innerHTML = `🎉 Bravo! You are officially a fashionista!! Though if you want to be the true Blair Waldorf of this world, you might have to learn how to sew: <a href="https://www.couturedoree.com/cours-collectifs/abonnement-stage/couture/p/initiationjuillet" target="_blank" rel="noopener">Sewing Workshop</a>`;
     } else {
       finalCodeInput.style.borderColor = '#fca5a5';
       setTimeout(()=>finalCodeInput.style.borderColor = '#cbd5e1', 1500);
