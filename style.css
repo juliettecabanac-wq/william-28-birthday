@@ -1,12 +1,12 @@
 body {
   font-family: "Poppins", sans-serif;
-  background: linear-gradient(135deg, #fce7f3, #dbeafe);
-  color: black ;
+  background: linear-gradient(135deg, #f9d025, #cc045f);
+  color: #0676a1 ;
   text-align: center;
   margin:0; padding:0;
 }
 
-h1,h2,h3 { color:#1e3a8a; }
+h1,h2,h3 { color:#cc045f; }
 
 section { background:#fff; margin:2rem auto; padding:2rem; border-radius:1.5rem; max-width:900px; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
 
