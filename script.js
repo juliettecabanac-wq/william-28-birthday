@@ -200,18 +200,17 @@ words.filter(w=>w.dir==='down').forEach(w=>{
     const brandInput = document.getElementById('brand-input');
     const brandList = document.getElementById('brand-list');
     const brands = [
-      ['miu miu','miumiu','miu-miu','miu mui'],
-      ['moschino', 'mochino'],
-      ['missoni'],
-      ['maison margiela','margiela','margiella'],
-      ['michael kors','michaelkors'],
-      ['moncler','monclerc'],
-      ['mango'],
-      ['maxmara','Max Mara'],
-      ['maje'],
-      ['mango'],
-      ['Massimo Dutti'],
-    ];
+  ['miu miu', 'miumiu', 'miu-miu', 'miu mui'],
+  ['moschino', 'mochino'],
+  ['missoni'],
+  ['maison margiela', 'margiela', 'margiella'],
+  ['michael kors', 'michaelkors'],
+  ['moncler', 'monclerc'],
+  ['mango'],
+  ['max mara', 'maxmara'],
+  ['maje'],
+  ['massimo dutti'],
+];
     const accepted = new Set();
 
     brandInput.addEventListener('keypress', e=>{
