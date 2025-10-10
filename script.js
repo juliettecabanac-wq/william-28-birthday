@@ -245,14 +245,19 @@ words.filter(w=>w.dir==='down').forEach(w=>{
     });
   })();
 
-  // ===== FINAL CODE BUTTON =====
+    // ===== FINAL CODE BUTTON =====
   unlockBtn.addEventListener('click', ()=>{
     if(finalCodeInput.value === FINAL_CODE.join('')){
-      finalMessageEl.innerHTML = `🎉 Bravo! You are officially a fashionista!! Though if you want to be the true Blair Waldorf of this world, you might have to learn how to sew: <a href="https://www.couturedoree.com/cours-collectifs/abonnement-stage/couture/p/initiationjuillet" target="_blank" rel="noopener">Sewing Workshop</a>`;
+      finalMessageEl.innerHTML = `
+        <h3>🎁 Surprise Unlocked!</h3>
+        <p>Bravo! You are officially a fashionista!!<br>
+        Though if you want to be the true Blair Waldorf of this world, you might have to learn how to sew:
+        <a href="https://www.couturedoree.com/cours-collectifs/abonnement-stage/couture/p/initiationjuillet" target="_blank" rel="noopener">Sewing Workshop</a>.</p>
+      `;
+      finalMessageEl.classList.add('active'); // ✅ triggers fade-in animation
     } else {
       finalCodeInput.style.borderColor = '#fca5a5';
       setTimeout(()=>finalCodeInput.style.borderColor = '#cbd5e1', 1500);
     }
-  });
 
 });
