@@ -205,12 +205,12 @@ words.filter(w=>w.dir==='down').forEach(w=>{
       ['missoni'],
       ['maison margiela','margiela','margiella'],
       ['michael kors','michaelkors'],
-      ['moncler', 'monclerc'],
-      ['mango']
-      ['maxmara','Max Mara']
-      ['maje']
-      ['mango']
-      ['Massimo Dutti']
+      ['moncler','monclerc'],
+      ['mango'],
+      ['maxmara','Max Mara'],
+      ['maje'],
+      ['mango'],
+      ['Massimo Dutti'],
     ];
     const accepted = new Set();
 
