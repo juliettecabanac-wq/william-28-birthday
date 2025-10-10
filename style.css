@@ -59,8 +59,8 @@ section { background:#ffecf7; margin:2rem auto; padding:2rem; border-radius:1.5r
   background: linear-gradient(135deg, #dcfce7, #a7f3d0);
   padding: 1.5rem;
   border-radius: 1.5rem;
-  font-size: 1.2rem;
-  color: #166534;
+  font-size: 1.8rem;
+  color: #ffdb00;
   box-shadow: 0 6px 15px rgba(0,0,0,0.1);
   opacity: 0;
   transform: translateY(20px);
