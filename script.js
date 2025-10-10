@@ -1,15 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   // ===== CONFIG =====
-  const FINAL_CODE = ['4','8','2','9','1','7','3']; // keep your full 7-digit scheme
+  const FINAL_CODE = ['4','8','2','9','1','7','3']; // your 7-digit code
   const codeRevealed = Array(FINAL_CODE.length).fill(false);
   const revealBox = document.getElementById('reveal-box');
   const finalCodeInput = document.getElementById('final-code');
   const unlockBtn = document.getElementById('unlock-btn');
   const finalMessageEl = document.getElementById('final-message');
 
+  // Normalize user input for accents/case
   function normalize(s){ return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
 
+  // Update the secret code box
   function updateRevealUI() {
     revealBox.innerHTML = '';
     for(let i=0; i<FINAL_CODE.length; i++){
@@ -24,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if(all) finalCodeInput.focus();
   }
 
+  // Reveal a digit
   function revealDigit(i) {
     if(i<0||i>=FINAL_CODE.length) return;
     if(codeRevealed[i]) return;
@@ -41,6 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ['Coco Chanel','Elsa Schiaparelli','Vivienne Westwood'],
       ['Christian Louboutin','Karl Lagerfeld','Balenciaga']
     ];
+
     questions.forEach((q,idx)=>{
       const container = q.querySelector('.answer-container');
       optionsMap[idx].forEach(opt=>{
@@ -65,22 +69,20 @@ document.addEventListener('DOMContentLoaded', () => {
   })();
 
 
-  // ===== PUZZLE 2: CROSSWORD (validated layout) =====
+  // ===== PUZZLE 2: CROSSWORD =====
   (function(){
     const ROWS = 8, COLS = 8;
     const grid = Array.from({length:ROWS},()=>Array(COLS).fill(null));
 
-    // WORDS placed so they CROSS correctly (validated)
-    // clueNum values chosen in scanning order (top-left → right, down)
     const words = [
       { word: 'SHIRT', row:0, col:1, dir:'across', clueNum:1, clue:'A top without tea', codeIndex:null },
-      { word: 'HAT', row:0, col:2, dir:'down', clueNum:2, clue:'For the hipsters in 2014', codeIndex:3 }, // reveals digit index 3
-      { word: 'SCARF', row:1, col:0, dir:'across', clueNum:3, clue:'I looooved you purple one.. I swear..', codeIndex:4 }, // reveals digit index 4
-      { word: 'SKIRT', row:1, col:0, dir:'down', clueNum:4, clue:'Used by rappers and first ladies alike', codeIndex:5 }, // reveals digit index 5 (same clue number as SCARF)
+      { word: 'HAT', row:0, col:2, dir:'down', clueNum:2, clue:'For the hipsters in 2014', codeIndex:3 },
+      { word: 'SCARF', row:1, col:0, dir:'across', clueNum:3, clue:'I looooved you purple one.. I swear..', codeIndex:4 },
+      { word: 'SKIRT', row:1, col:0, dir:'down', clueNum:4, clue:'Used by rappers and first ladies alike', codeIndex:5 },
       { word: 'TIE', row:2, col:2, dir:'across', clueNum:5, clue:'Capitalist annihilation in one garment', codeIndex:null }
     ];
 
-    // place letters into the grid array
+    // place letters in grid
     words.forEach(w=>{
       for(let i=0;i<w.word.length;i++){
         const r = w.row + (w.dir === 'down' ? i : 0);
@@ -89,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // build DOM grid
+    // build crossword DOM
     const gridEl = document.getElementById('crossword-grid');
     gridEl.innerHTML = '';
     const startCellToNum = {};
@@ -134,24 +136,23 @@ document.addEventListener('DOMContentLoaded', () => {
       gridEl.appendChild(rowDiv);
     }
 
-    // show descriptive clues (not answers)
+    // clues
     const acrossEl = document.getElementById('across-clues');
     const downEl = document.getElementById('down-clues');
     acrossEl.innerHTML = '';
     downEl.innerHTML = '';
-   words.filter(w=>w.dir==='across').forEach(w=>{
-  const li = document.createElement('li');
-  li.textContent = w.clue; // ✅ remove duplicate numbering
-  acrossEl.appendChild(li);
-});
-words.filter(w=>w.dir==='down').forEach(w=>{
-  const li = document.createElement('li');
-  li.textContent = w.clue; // ✅ remove duplicate numbering
-  downEl.appendChild(li);
-});
+    words.filter(w=>w.dir==='across').forEach(w=>{
+      const li = document.createElement('li');
+      li.textContent = w.clue;
+      acrossEl.appendChild(li);
+    });
+    words.filter(w=>w.dir==='down').forEach(w=>{
+      const li = document.createElement('li');
+      li.textContent = w.clue;
+      downEl.appendChild(li);
+    });
 
-
-    // validate and reveal logic: only reveal grid's code digits when **ALL** crossword words are correct
+    // validate
     function checkAllWords(){
       let allCorrect = true;
       wordObjects.forEach(w=>{
@@ -170,10 +171,8 @@ words.filter(w=>w.dir==='down').forEach(w=>{
       });
 
       if(allCorrect){
-        // reveal ONLY the crossword-related digits (3,4,5) once the whole crossword is complete
-        words.filter(w => (w.codeIndex !== null && w.codeIndex !== undefined)).forEach(w => {
-          revealDigit(w.codeIndex);
-        });
+        words.filter(w => w.codeIndex !== null && w.codeIndex !== undefined)
+             .forEach(w => revealDigit(w.codeIndex));
       }
     }
 
@@ -182,16 +181,7 @@ words.filter(w=>w.dir==='down').forEach(w=>{
         inp.value = inp.value.toUpperCase().slice(0,1);
         checkAllWords();
       });
-      // allow arrow navigation and Backspace behavior
-      inp.addEventListener('keydown', (e) => {
-        const [r,c] = inp.dataset.rc.split(',').map(Number);
-        if(e.key === 'Backspace' && !inp.value){
-          // move focus back to previous cell in same across word if exists
-        }
-        // (Optional) you can implement arrow navigation here.
-      });
     });
-
   })();
 
 
@@ -200,17 +190,17 @@ words.filter(w=>w.dir==='down').forEach(w=>{
     const brandInput = document.getElementById('brand-input');
     const brandList = document.getElementById('brand-list');
     const brands = [
-  ['miu miu', 'miumiu', 'miu-miu', 'miu mui'],
-  ['moschino', 'mochino'],
-  ['missoni'],
-  ['maison margiela', 'margiela', 'margiella'],
-  ['michael kors', 'michaelkors'],
-  ['moncler', 'monclerc'],
-  ['mango'],
-  ['max mara', 'maxmara'],
-  ['maje'],
-  ['massimo dutti'],
-];
+      ['miu miu','miumiu','miu-miu','miu mui'],
+      ['moschino','mochino'],
+      ['missoni'],
+      ['maison margiela','margiela','margiella'],
+      ['michael kors','michaelkors'],
+      ['moncler','monclerc'],
+      ['mango'],
+      ['max mara','maxmara'],
+      ['maje'],
+      ['massimo dutti']
+    ];
     const accepted = new Set();
 
     brandInput.addEventListener('keypress', e=>{
@@ -227,31 +217,37 @@ words.filter(w=>w.dir==='down').forEach(w=>{
         if(matched) break;
       }
 
-     if (matched && !accepted.has(matched)) {
-  accepted.add(matched);
-  const li = document.createElement('li');
-  li.className = 'brand-chip';
-  li.textContent = matched;
-  brandList.appendChild(li);
+      if (matched && !accepted.has(matched)) {
+        accepted.add(matched);
+        const li = document.createElement('li');
+        li.className = 'brand-chip';
+        li.textContent = matched;
+        brandList.appendChild(li);
 
-  // ✅ Only reveal when at least 3 correct brands are found
-  if (accepted.size >= 3) {
-    revealDigit(6);
-  }
-}
+        if (accepted.size >= 3) {
+          revealDigit(6);
+        }
+      }
 
       brandInput.value = '';
     });
   })();
 
-   // ===== FINAL CODE BUTTON =====
+
+  // ===== FINAL CODE BUTTON =====
   unlockBtn.addEventListener('click', ()=>{
     if(finalCodeInput.value === FINAL_CODE.join('')){
-      finalMessageEl.innerHTML = `🎉 Bravo! You are officially a fashionista!! Though if you want to be the true Blair Waldorf of this world, you might have to learn how to sew: <a href="https://www.couturedoree.com/cours-collectifs/abonnement-stage/couture/p/initiationjuillet" target="_blank" rel="noopener">Sewing Workshop</a>`;
+      finalMessageEl.innerHTML = `
+        <h3>🎁 Surprise Unlocked!</h3>
+        <p>Bravo! You are officially a fashionista!!<br>
+        Though if you want to be the true Blair Waldorf of this world, you might have to learn how to sew:
+        <a href="https://www.couturedoree.com/cours-collectifs/abonnement-stage/couture/p/initiationjuillet" target="_blank" rel="noopener">Sewing Workshop</a>.</p>
+      `;
+      finalMessageEl.classList.add('active');
     } else {
       finalCodeInput.style.borderColor = '#fca5a5';
       setTimeout(()=>finalCodeInput.style.borderColor = '#cbd5e1', 1500);
     }
   });
 
-});
+}); // ✅ closes DOMContentLoaded
